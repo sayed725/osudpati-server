@@ -12,7 +12,8 @@
     "prisma:migrate": "prisma migrate dev",
     "prisma:studio": "prisma studio",
     "auth:generate": "npx @better-auth/cli generate",
-    "admin:seed": "tsx prisma/seed/admin.seed.ts"
+    "admin:seed": "tsx prisma/seed/admin.seed.ts",
+    "demo:seed": "tsx prisma/seed/demo.seed.ts"
   },
   "type": "module",
   "keywords": [],
