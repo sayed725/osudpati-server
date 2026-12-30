@@ -127,11 +127,11 @@ APP_ADMIN_PASS="secure_password"
 ### Quick Commands
 
 ```bash
-pnpm install            # Install dependencies
-pnpm prisma:generate    # Generate Prisma Client
-pnpm prisma:migrate     # Sync DB schema
-pnpm admin:seed         # Setup initial system admin
-pnpm dev                # Start high-speed tsx engine
+npm install                 # Install dependencies
+npm run prisma:generate     # Generate Prisma Client
+npm run prisma:migrate      # Sync DB schema
+npm run admin:seed          # Setup initial system admin
+npm run dev                 # Start high-speed tsx engine
 ```
 
 ---

@@ -11,14 +11,13 @@
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
     "prisma:studio": "prisma studio",
-    "auth:generate": "pnpm dlx @better-auth/cli generate",
+    "auth:generate": "npx @better-auth/cli generate",
     "admin:seed": "tsx prisma/seed/admin.seed.ts"
   },
   "type": "module",
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "packageManager": "pnpm@10.21.0",
   "devDependencies": {
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
