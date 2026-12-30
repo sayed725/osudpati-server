@@ -6,7 +6,7 @@ import { env } from "../config/env";
 import { prisma } from "./prisma";
 
 export const auth = betterAuth({
-  appName: "Pharmetix",
+  appName: "Osudpati",
 
   trustedOrigins: [env.APP_ORIGIN, env.PROD_APP_ORIGIN],
   session: {

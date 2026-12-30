@@ -30,7 +30,7 @@ app.use(
       // Check if origin is in allowedOrigins or matches Vercel preview pattern
       const isAllowed =
         allowed_origins.includes(origin) ||
-        /^https:\/\/pharmetix-client.*\.vercel\.app$/.test(origin) ||
+        /^https:\/\/osudpati-client.*\.vercel\.app$/.test(origin) ||
         /^https:\/\/.*\.vercel\.app$/.test(origin); // Any Vercel deployment
 
       if (isAllowed) {
@@ -56,7 +56,7 @@ app.use("/api/v1/reviews", reviewRouter);
 app.use("/api/v1/stats", statsRouter);
 
 app.get("/", (req: Request, res: Response) => {
-  res.send("Pharmetix Server Is Running!");
+  res.send("Osudpati Server Is Running!");
 });
 
 app.use(notFound);

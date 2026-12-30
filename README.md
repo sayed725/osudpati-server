@@ -1,11 +1,11 @@
-# ⚙️ Pharmetix Backend (MediStore API)
+# ⚙️ Osudpati Backend (MediStore API)
 
 [![Node.js](https://img.shields.io/badge/Node.js-v20-339933?logo=node.js)](https://nodejs.org/)
 [![Express](https://img.shields.io/badge/Express-v5-000000?logo=express)](https://expressjs.com/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Neon-4169E1?logo=postgresql)](https://www.postgresql.org/)
 [![Prisma](https://img.shields.io/badge/Prisma-ORM-2D3748?logo=prisma)](https://www.prisma.io/)
 
-The architectural backbone of the Pharmetix marketplace. This server handles secure authentication, transactional medicine management, and complex role-based access control (RBAC).
+The architectural backbone of the Osudpati marketplace. This server handles secure authentication, transactional medicine management, and complex role-based access control (RBAC).
 
 ---
 

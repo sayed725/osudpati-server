@@ -1,4 +1,4 @@
-# Pharmetix Backend Documentation
+# Osudpati Backend Documentation
 
 **"Your Trusted Online Medicine Shop"**
 
@@ -6,7 +6,7 @@
 
 ## 1️⃣ PROJECT OVERVIEW
 
-**Pharmetix** is a multi-vendor e-commerce platform dedicated to Over-The-Counter (OTC) medicines. It connects customers with verified sellers (pharmacies) and provides a seamless purchasing experience with Cash on Delivery (COD) support.
+**Osudpati** is a multi-vendor e-commerce platform dedicated to Over-The-Counter (OTC) medicines. It connects customers with verified sellers (pharmacies) and provides a seamless purchasing experience with Cash on Delivery (COD) support.
 
 ### System Goals
 
