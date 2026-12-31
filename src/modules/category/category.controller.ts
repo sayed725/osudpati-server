@@ -2,6 +2,7 @@ import { Request, Response } from "express";
 import { asyncHandler } from "../../middlewares";
 import { categoryServices } from "./category.service";
 import { buildPaginationAndSort } from "../../utils/pagination-sort";
+import { revalidateClient } from "../../utils/revalidate-client";
 
 const getCategories = asyncHandler(async (req: Request, res: Response) => {
   const { search, isFeatured } = req.query;
@@ -35,6 +36,10 @@ const getCategories = asyncHandler(async (req: Request, res: Response) => {
 
 const createCategory = asyncHandler(async (req: Request, res: Response) => {
   const result = await categoryServices.createCategory(req.body);
+  revalidateClient({
+    tags: ["categories"],
+    paths: ["/", "/medicines"],
+  });
   res.status(201).json({
     success: true,
     message: "Category created successfully!",
@@ -46,6 +51,10 @@ const updateCategory = asyncHandler(async (req: Request, res: Response) => {
   const { id } = req.params;
 
   const result = await categoryServices.updateCategory(id as string, req.body);
+  revalidateClient({
+    tags: ["categories"],
+    paths: ["/", "/medicines"],
+  });
 
   res.status(200).json({
     success: true,
@@ -58,6 +67,10 @@ const deleteCategory = asyncHandler(async (req: Request, res: Response) => {
   const { id } = req.params;
 
   await categoryServices.deleteCategory(id as string);
+  revalidateClient({
+    tags: ["categories"],
+    paths: ["/", "/medicines"],
+  });
 
   res.status(200).json({
     success: true,

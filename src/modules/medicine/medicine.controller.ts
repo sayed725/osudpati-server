@@ -3,6 +3,7 @@ import { asyncHandler } from "../../middlewares";
 import { IUser } from "../../types/express";
 import { medicineServices } from "./medicine.service";
 import { buildPaginationAndSort } from "../../utils/pagination-sort";
+import { revalidateClient } from "../../utils/revalidate-client";
 import { DosageForm } from "../../../generated/prisma/enums";
 import { IStockOperation } from "./medicine.type";
 
@@ -125,6 +126,10 @@ const createMedicine = asyncHandler(async (req: Request, res: Response) => {
   const { id } = req.user as IUser;
 
   const result = await medicineServices.createMedicine(id, req.body);
+  revalidateClient({
+    tags: ["medicines"],
+    paths: ["/", "/medicines"],
+  });
 
   res.status(201).json({
     success: true,
@@ -165,6 +170,10 @@ const updateMedicine = asyncHandler(async (req: Request, res: Response) => {
     stockQuantityNumber,
     skipUpdateMedicineQuery,
   );
+  revalidateClient({
+    tags: ["medicines", `medicine-${id}`],
+    paths: ["/", "/medicines", `/medicines/${id}`],
+  });
 
   res.status(200).json({
     success: true,
@@ -178,6 +187,10 @@ const deleteMedicine = asyncHandler(async (req: Request, res: Response) => {
   const { id: sellerId } = req.user as IUser;
 
   await medicineServices.deleteMedicine(id as string, sellerId);
+  revalidateClient({
+    tags: ["medicines", `medicine-${id}`],
+    paths: ["/", "/medicines", `/medicines/${id}`],
+  });
 
   res.status(200).json({
     success: true,
