@@ -8,11 +8,16 @@ import { generateUniqueSlug } from "../../utils/generate-slug";
 import { IGetCategoriesQueries } from "./category.type";
 
 const getCategories = async (queries: IGetCategoriesQueries) => {
-  const { skip, take, orderBy, search, isFeatured } = queries;
+  const { skip, take, orderBy, search, isFeatured, isActive, includeInactive } =
+    queries;
 
   const whereFilters: CategoryWhereInput = {
     isDeleted: false,
-    isActive: true,
+    ...(isActive !== undefined
+      ? { isActive }
+      : includeInactive
+        ? {}
+        : { isActive: true }),
     AND: [
       // search filters
       {
@@ -38,7 +43,7 @@ const getCategories = async (queries: IGetCategoriesQueries) => {
     skip: skip,
     take: take,
     // sorting
-    ...(orderBy && { orderBy }),
+    orderBy: orderBy ?? { order: "asc" },
     // includes & omissions
     include: { _count: true },
     omit: { isDeleted: true, deletedAt: true },

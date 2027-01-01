@@ -14,6 +14,7 @@ model Category {
     name        String     @unique
     image       String?
     isFeatured  Boolean    @default(false)
+    order       Int        @default(0)
     description String?
     isActive    Boolean    @default(true)
     isDeleted   Boolean    @default(false)
@@ -56,6 +57,7 @@ model Medicine {
 
     // Display
     image       String
+    images      String[] @default([])
     description String
 
     // relations

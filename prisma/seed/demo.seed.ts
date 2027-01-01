@@ -261,11 +261,19 @@ async function seedDemoData() {
   ];
 
   const categories: Record<string, string> = {};
-  for (const cat of categoryData) {
+  for (const [index, cat] of categoryData.entries()) {
+    const order = index + 1;
     const record = await prisma.category.upsert({
       where: { slug: cat.slug },
-      update: {},
-      create: cat,
+      update: {
+        order,
+        isFeatured: cat.isFeatured,
+        description: cat.description,
+      },
+      create: {
+        ...cat,
+        order,
+      },
     });
     categories[cat.slug] = record.id;
   }
@@ -1887,7 +1895,1211 @@ async function seedDemoData() {
       categorySlug: "neuro-sleep-wellness",
       sellerId: sellerArogga.id,
     },
+    // =========================================================================
+    // Extra products: 5 categories -> 10 products (+6 each = 30 new)
+    // =========================================================================
+    // --- Pain & Fever (+6 => 10) ---
+    {
+      slug: "renova-500mg-tablet",
+      brandName: "Renova",
+      genericName: "Paracetamol",
+      manufacturer: "Opsonin Pharma Ltd.",
+      isFeatured: false,
+      strength: "500 mg",
+      dosageForm: DosageForm.TABLET,
+      unit: "tablet",
+      packSize: 10,
+      dosageInfo: "Adults: 1-2 tablets every 4-6 hours as needed. Max 8 tablets/day.",
+      price: 12,
+      piecePrice: 1.2,
+      stockQuantity: 420,
+      expiryDate: futureDate(24),
+      image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=600&q=80",
+      description: "Gentle and effective paracetamol tablet for everyday fever, headache, and body pain.",
+      categorySlug: "pain-fever",
+      sellerId: sellerTamanna.id,
+    },
+    {
+      slug: "fast-500mg-tablet",
+      brandName: "Fast",
+      genericName: "Paracetamol",
+      manufacturer: "ACME Laboratories Ltd.",
+      isFeatured: false,
+      strength: "500 mg",
+      dosageForm: DosageForm.TABLET,
+      unit: "tablet",
+      packSize: 10,
+      dosageInfo: "Adults: 1-2 tablets every 4-6 hours after food or water.",
+      price: 12,
+      piecePrice: 1.2,
+      stockQuantity: 380,
+      expiryDate: futureDate(26),
+      image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=600&q=80",
+      description: "Rapidly dissolving paracetamol formulation for quick temperature reduction and pain comfort.",
+      categorySlug: "pain-fever",
+      sellerId: sellerArogga.id,
+    },
+    {
+      slug: "napa-extend-665mg-tablet",
+      brandName: "Napa Extend",
+      genericName: "Paracetamol (Sustained Release)",
+      manufacturer: "Beximco Pharmaceuticals Ltd.",
+      isFeatured: true,
+      strength: "665 mg",
+      dosageForm: DosageForm.TABLET,
+      unit: "tablet",
+      packSize: 12,
+      dosageInfo: "Adults: Swallow 2 tablets whole every 8 hours. Do not crush or chew.",
+      price: 24,
+      piecePrice: 2,
+      stockQuantity: 290,
+      expiryDate: futureDate(22),
+      image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=600&q=80",
+      description: "Extended-release paracetamol providing up to 8 hours of steady pain relief for joints and backaches.",
+      categorySlug: "pain-fever",
+      sellerId: sellerLazz.id,
+    },
+    {
+      slug: "ace-plus-500mg-65mg",
+      brandName: "Ace Plus",
+      genericName: "Paracetamol + Caffeine",
+      manufacturer: "Square Pharmaceuticals Ltd.",
+      isFeatured: false,
+      strength: "500 mg + 65 mg",
+      dosageForm: DosageForm.TABLET,
+      unit: "tablet",
+      packSize: 10,
+      dosageInfo: "Adults: 1-2 tablets every 4-6 hours. Avoid excessive coffee or tea.",
+      price: 25,
+      piecePrice: 2.5,
+      stockQuantity: 340,
+      expiryDate: futureDate(24),
+      image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=600&q=80",
+      description: "Dual-action headache and migraine relief combining paracetamol with energizing caffeine.",
+      categorySlug: "pain-fever",
+      sellerId: sellerArogga.id,
+    },
+    {
+      slug: "tory-90mg-tablet",
+      brandName: "Tory",
+      genericName: "Etoricoxib",
+      manufacturer: "Square Pharmaceuticals Ltd.",
+      isFeatured: false,
+      strength: "90 mg",
+      dosageForm: DosageForm.TABLET,
+      unit: "tablet",
+      packSize: 10,
+      dosageInfo: "Adults: 1 tablet once daily after a meal as advised by a physician.",
+      price: 120,
+      piecePrice: 12,
+      stockQuantity: 175,
+      expiryDate: futureDate(20),
+      image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=600&q=80",
+      description: "Selective COX-2 anti-inflammatory tablet for acute dental, muscular, and joint pain.",
+      categorySlug: "pain-fever",
+      sellerId: sellerTamanna.id,
+    },
+    {
+      slug: "rolac-10mg-tablet",
+      brandName: "Rolac",
+      genericName: "Ketorolac Tromethamine",
+      manufacturer: "Renata Limited",
+      isFeatured: false,
+      strength: "10 mg",
+      dosageForm: DosageForm.TABLET,
+      unit: "tablet",
+      packSize: 10,
+      dosageInfo: "Short-term use only: 1 tablet every 4-6 hours after food as directed.",
+      price: 100,
+      piecePrice: 10,
+      stockQuantity: 190,
+      expiryDate: futureDate(22),
+      image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=600&q=80",
+      description: "Potent short-term analgesic for severe toothache, post-procedural pain, and acute injury.",
+      categorySlug: "pain-fever",
+      sellerId: sellerLazz.id,
+    },
+    // --- Gastric & Acidity (+6 => 10) ---
+    {
+      slug: "finix-20mg-tablet",
+      brandName: "Finix",
+      genericName: "Rabeprazole Sodium",
+      manufacturer: "Opsonin Pharma Ltd.",
+      isFeatured: false,
+      strength: "20 mg",
+      dosageForm: DosageForm.TABLET,
+      unit: "tablet",
+      packSize: 10,
+      dosageInfo: "Take 1 tablet once daily before breakfast.",
+      price: 70,
+      piecePrice: 7,
+      stockQuantity: 310,
+      expiryDate: futureDate(24),
+      image: "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=600&q=80",
+      description: "Fast-acting proton pump inhibitor relieving stubborn heartburn and acid reflux.",
+      categorySlug: "gastric-acidity",
+      sellerId: sellerArogga.id,
+    },
+    {
+      slug: "pantonix-20mg-tablet",
+      brandName: "Pantonix",
+      genericName: "Pantoprazole Sodium",
+      manufacturer: "Incepta Pharmaceuticals Ltd.",
+      isFeatured: false,
+      strength: "20 mg",
+      dosageForm: DosageForm.TABLET,
+      unit: "tablet",
+      packSize: 14,
+      dosageInfo: "Swallow whole 30-60 minutes before the morning meal.",
+      price: 98,
+      piecePrice: 7,
+      stockQuantity: 280,
+      expiryDate: futureDate(22),
+      image: "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=600&q=80",
+      description: "Smooth 24-hour acid suppression with minimal drug interaction profile.",
+      categorySlug: "gastric-acidity",
+      sellerId: sellerLazz.id,
+    },
+    {
+      slug: "losectil-20mg-capsule",
+      brandName: "Losectil",
+      genericName: "Omeprazole",
+      manufacturer: "Eskayef Pharmaceuticals Ltd.",
+      isFeatured: false,
+      strength: "20 mg",
+      dosageForm: DosageForm.CAPSULE,
+      unit: "capsule",
+      packSize: 10,
+      dosageInfo: "Take 1 capsule daily before a meal.",
+      price: 55,
+      piecePrice: 5.5,
+      stockQuantity: 360,
+      expiryDate: futureDate(25),
+      image: "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=600&q=80",
+      description: "Trusted omeprazole capsule for GERD, gastritis, and ulcer protection.",
+      categorySlug: "gastric-acidity",
+      sellerId: sellerTamanna.id,
+    },
+    {
+      slug: "esoral-20mg-tablet",
+      brandName: "Esoral",
+      genericName: "Esomeprazole Magnesium",
+      manufacturer: "Eskayef Pharmaceuticals Ltd.",
+      isFeatured: false,
+      strength: "20 mg",
+      dosageForm: DosageForm.TABLET,
+      unit: "tablet",
+      packSize: 10,
+      dosageInfo: "Take 1 tablet once daily at least 30 minutes before eating.",
+      price: 70,
+      piecePrice: 7,
+      stockQuantity: 295,
+      expiryDate: futureDate(24),
+      image: "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=600&q=80",
+      description: "Consistent gastric acid control preventing acid damage and burning discomfort.",
+      categorySlug: "gastric-acidity",
+      sellerId: sellerArogga.id,
+    },
+    {
+      slug: "nexum-20mg-capsule",
+      brandName: "Nexum",
+      genericName: "Esomeprazole",
+      manufacturer: "Square Pharmaceuticals Ltd.",
+      isFeatured: true,
+      strength: "20 mg",
+      dosageForm: DosageForm.CAPSULE,
+      unit: "capsule",
+      packSize: 10,
+      dosageInfo: "Take 1 capsule daily before breakfast with plain water.",
+      price: 70,
+      piecePrice: 7,
+      stockQuantity: 330,
+      expiryDate: futureDate(23),
+      image: "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=600&q=80",
+      description: "Widely recommended esomeprazole capsule for acid reflux and morning nausea.",
+      categorySlug: "gastric-acidity",
+      sellerId: sellerLazz.id,
+    },
+    {
+      slug: "rabe-20mg-tablet",
+      brandName: "Rabe",
+      genericName: "Rabeprazole Sodium",
+      manufacturer: "Beximco Pharmaceuticals Ltd.",
+      isFeatured: false,
+      strength: "20 mg",
+      dosageForm: DosageForm.TABLET,
+      unit: "tablet",
+      packSize: 10,
+      dosageInfo: "1 tablet daily before meal as needed for acidity.",
+      price: 65,
+      piecePrice: 6.5,
+      stockQuantity: 260,
+      expiryDate: futureDate(21),
+      image: "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=600&q=80",
+      description: "Rapid-onset acid reducer for heartburn, sour stomach, and esophageal reflux.",
+      categorySlug: "gastric-acidity",
+      sellerId: sellerTamanna.id,
+    },
+    // --- Cold, Cough & Allergy (+6 => 10) ---
+    {
+      slug: "fenadin-120mg-tablet",
+      brandName: "Fenadin",
+      genericName: "Fexofenadine Hydrochloride",
+      manufacturer: "Renata Limited",
+      isFeatured: false,
+      strength: "120 mg",
+      dosageForm: DosageForm.TABLET,
+      unit: "tablet",
+      packSize: 10,
+      dosageInfo: "Adults: 1 tablet once daily before meals with water.",
+      price: 85,
+      piecePrice: 8.5,
+      stockQuantity: 270,
+      expiryDate: futureDate(24),
+      image: "https://images.unsplash.com/photo-1550572017-edd951b55104?w=600&q=80",
+      description: "Non-sedating antihistamine keeping dust allergy and sneezing away all day.",
+      categorySlug: "cold-cough-allergy",
+      sellerId: sellerLazz.id,
+    },
+    {
+      slug: "cetzine-10mg-tablet",
+      brandName: "Cetzine",
+      genericName: "Cetirizine Hydrochloride",
+      manufacturer: "Opsonin Pharma Ltd.",
+      isFeatured: false,
+      strength: "10 mg",
+      dosageForm: DosageForm.TABLET,
+      unit: "tablet",
+      packSize: 10,
+      dosageInfo: "Adults: 1 tablet once daily, preferably at night.",
+      price: 30,
+      piecePrice: 3,
+      stockQuantity: 350,
+      expiryDate: futureDate(26),
+      image: "https://images.unsplash.com/photo-1550572017-edd951b55104?w=600&q=80",
+      description: "Dependable relief from allergic rashes, itching, runny nose, and watery eyes.",
+      categorySlug: "cold-cough-allergy",
+      sellerId: sellerArogga.id,
+    },
+    {
+      slug: "histacin-4mg-tablet",
+      brandName: "Histacin",
+      genericName: "Chlorpheniramine Maleate",
+      manufacturer: "Jayson Pharmaceuticals Ltd.",
+      isFeatured: false,
+      strength: "4 mg",
+      dosageForm: DosageForm.TABLET,
+      unit: "tablet",
+      packSize: 10,
+      dosageInfo: "Adults: 1 tablet every 6 hours as needed. May cause drowsiness.",
+      price: 10,
+      piecePrice: 1,
+      stockQuantity: 500,
+      expiryDate: futureDate(24),
+      image: "https://images.unsplash.com/photo-1550572017-edd951b55104?w=600&q=80",
+      description: "Classic fast-acting antihistamine ideal for nighttime cold and allergic sneezing.",
+      categorySlug: "cold-cough-allergy",
+      sellerId: sellerTamanna.id,
+    },
+    {
+      slug: "dextro-dry-cough-syrup-100ml",
+      brandName: "Dexofen",
+      genericName: "Dextromethorphan Hydrobromide",
+      manufacturer: "Beximco Pharmaceuticals Ltd.",
+      isFeatured: false,
+      strength: "15 mg/5 ml (100 ml)",
+      dosageForm: DosageForm.SYRUP,
+      unit: "bottle",
+      packSize: 1,
+      dosageInfo: "Adults: 2 teaspoons every 6-8 hours as needed for dry cough.",
+      price: 75,
+      piecePrice: null,
+      stockQuantity: 195,
+      expiryDate: futureDate(20),
+      image: "https://images.unsplash.com/photo-1585435557343-3b092031a831?w=600&q=80",
+      description: "Soothing cough suppressant controlling persistent dry, tickly coughs day or night.",
+      categorySlug: "cold-cough-allergy",
+      sellerId: sellerLazz.id,
+    },
+    {
+      slug: "tofen-1mg-tablet",
+      brandName: "Tofen",
+      genericName: "Ketotifen Fumarate",
+      manufacturer: "Beximco Pharmaceuticals Ltd.",
+      isFeatured: false,
+      strength: "1 mg",
+      dosageForm: DosageForm.TABLET,
+      unit: "tablet",
+      packSize: 10,
+      dosageInfo: "Adults: 1 tablet twice daily with food.",
+      price: 30,
+      piecePrice: 3,
+      stockQuantity: 280,
+      expiryDate: futureDate(22),
+      image: "https://images.unsplash.com/photo-1550572017-edd951b55104?w=600&q=80",
+      description: "Helps prevent seasonal allergy flare-ups and allergic cough discomfort.",
+      categorySlug: "cold-cough-allergy",
+      sellerId: sellerArogga.id,
+    },
+    {
+      slug: "deslor-5mg-tablet",
+      brandName: "Deslor",
+      genericName: "Desloratadine",
+      manufacturer: "Square Pharmaceuticals Ltd.",
+      isFeatured: false,
+      strength: "5 mg",
+      dosageForm: DosageForm.TABLET,
+      unit: "tablet",
+      packSize: 10,
+      dosageInfo: "Adults: 1 tablet once daily with or without food.",
+      price: 45,
+      piecePrice: 4.5,
+      stockQuantity: 310,
+      expiryDate: futureDate(24),
+      image: "https://images.unsplash.com/photo-1550572017-edd951b55104?w=600&q=80",
+      description: "24-hour non-drowsy allergy relief for sneezing, hives, and itchy nasal passages.",
+      categorySlug: "cold-cough-allergy",
+      sellerId: sellerTamanna.id,
+    },
+    // --- Vitamins & Supplements (+6 => 10) ---
+    {
+      slug: "filwel-gold-tablet-30s",
+      brandName: "Filwel Gold",
+      genericName: "Multivitamin & Multimineral (A-Z)",
+      manufacturer: "Square Pharmaceuticals Ltd.",
+      isFeatured: true,
+      strength: "A-Z Formula",
+      dosageForm: DosageForm.TABLET,
+      unit: "tablet",
+      packSize: 30,
+      dosageInfo: "Take 1 tablet daily after breakfast or lunch.",
+      price: 270,
+      piecePrice: 9,
+      stockQuantity: 190,
+      expiryDate: futureDate(22),
+      image: "https://images.unsplash.com/photo-1577401239170-897942555fb3?w=600&q=80",
+      description: "Square's popular A-Z daily multivitamin formulated for energy, immunity, and vitality.",
+      categorySlug: "vitamins-supplements",
+      sellerId: sellerLazz.id,
+    },
+    {
+      slug: "aristovit-x-tablet-30s",
+      brandName: "Aristovit-X",
+      genericName: "Antioxidant Multivitamin + Mineral",
+      manufacturer: "Aristopharma Ltd.",
+      isFeatured: false,
+      strength: "30 tabs",
+      dosageForm: DosageForm.TABLET,
+      unit: "tablet",
+      packSize: 30,
+      dosageInfo: "Take 1 tablet once daily with a meal.",
+      price: 240,
+      piecePrice: 8,
+      stockQuantity: 165,
+      expiryDate: futureDate(20),
+      image: "https://images.unsplash.com/photo-1577401239170-897942555fb3?w=600&q=80",
+      description: "Balanced antioxidant blend supporting cellular protection and daily stamina.",
+      categorySlug: "vitamins-supplements",
+      sellerId: sellerArogga.id,
+    },
+    {
+      slug: "neurocare-b-complex-tablet",
+      brandName: "Neurocare",
+      genericName: "Vitamin B1 + B6 + B12",
+      manufacturer: "Incepta Pharmaceuticals Ltd.",
+      isFeatured: false,
+      strength: "100 mg + 200 mg + 200 mcg",
+      dosageForm: DosageForm.TABLET,
+      unit: "tablet",
+      packSize: 10,
+      dosageInfo: "Take 1-2 tablets daily after meals with water.",
+      price: 95,
+      piecePrice: 9.5,
+      stockQuantity: 270,
+      expiryDate: futureDate(24),
+      image: "https://images.unsplash.com/photo-1577401239170-897942555fb3?w=600&q=80",
+      description: "High-strength B-complex supporting nerve comfort, memory, and energy metabolism.",
+      categorySlug: "vitamins-supplements",
+      sellerId: sellerTamanna.id,
+    },
+    {
+      slug: "zincovit-20mg-tablet",
+      brandName: "Zinco",
+      genericName: "Zinc Sulfate Monohydrate",
+      manufacturer: "Square Pharmaceuticals Ltd.",
+      isFeatured: false,
+      strength: "20 mg",
+      dosageForm: DosageForm.TABLET,
+      unit: "tablet",
+      packSize: 10,
+      dosageInfo: "Take 1 tablet daily after a meal.",
+      price: 30,
+      piecePrice: 3,
+      stockQuantity: 380,
+      expiryDate: futureDate(26),
+      image: "https://images.unsplash.com/photo-1577401239170-897942555fb3?w=600&q=80",
+      description: "Essential zinc mineral supporting immune defense, wound healing, and skin clarity.",
+      categorySlug: "vitamins-supplements",
+      sellerId: sellerLazz.id,
+    },
+    {
+      slug: "coralcal-d-500mg-200iu",
+      brandName: "Coralcal-D",
+      genericName: "Coral Calcium + Vitamin D3",
+      manufacturer: "Radiant Pharmaceuticals Ltd.",
+      isFeatured: false,
+      strength: "500 mg + 200 IU",
+      dosageForm: DosageForm.TABLET,
+      unit: "tablet",
+      packSize: 15,
+      dosageInfo: "Take 1-2 tablets daily with plenty of water after meals.",
+      price: 180,
+      piecePrice: 12,
+      stockQuantity: 200,
+      expiryDate: futureDate(24),
+      image: "https://images.unsplash.com/photo-1577401239170-897942555fb3?w=600&q=80",
+      description: "Easily absorbed coral calcium enriched with Vitamin D3 for strong bones and teeth.",
+      categorySlug: "vitamins-supplements",
+      sellerId: sellerArogga.id,
+    },
+    {
+      slug: "riboflavin-5mg-tablet",
+      brandName: "Riboson",
+      genericName: "Riboflavin (Vitamin B2)",
+      manufacturer: "Jayson Pharmaceuticals Ltd.",
+      isFeatured: false,
+      strength: "5 mg",
+      dosageForm: DosageForm.TABLET,
+      unit: "tablet",
+      packSize: 10,
+      dosageInfo: "Take 1 tablet 1-2 times daily after meals.",
+      price: 10,
+      piecePrice: 1,
+      stockQuantity: 450,
+      expiryDate: futureDate(28),
+      image: "https://images.unsplash.com/photo-1577401239170-897942555fb3?w=600&q=80",
+      description: "Vitamin B2 supplement widely used for mouth ulcers, cracked lips, and energy support.",
+      categorySlug: "vitamins-supplements",
+      sellerId: sellerTamanna.id,
+    },
+    // --- Diabetes Care (+6 => 10) ---
+    {
+      slug: "glucomet-850mg-tablet",
+      brandName: "Glucomet",
+      genericName: "Metformin Hydrochloride",
+      manufacturer: "Beximco Pharmaceuticals Ltd.",
+      isFeatured: false,
+      strength: "850 mg",
+      dosageForm: DosageForm.TABLET,
+      unit: "tablet",
+      packSize: 10,
+      dosageInfo: "Take with meals as prescribed by your physician.",
+      price: 55,
+      piecePrice: 5.5,
+      stockQuantity: 320,
+      expiryDate: futureDate(24),
+      image: "https://images.unsplash.com/photo-1579165466741-7f35e4755660?w=600&q=80",
+      description: "Higher-strength metformin tablet for steady daily Type 2 blood sugar management.",
+      categorySlug: "diabetes-care",
+      sellerId: sellerArogga.id,
+    },
+    {
+      slug: "daonil-5mg-tablet",
+      brandName: "Daonil",
+      genericName: "Glibenclamide",
+      manufacturer: "Sanofi Bangladesh Ltd.",
+      isFeatured: false,
+      strength: "5 mg",
+      dosageForm: DosageForm.TABLET,
+      unit: "tablet",
+      packSize: 10,
+      dosageInfo: "Take immediately before breakfast as directed.",
+      price: 35,
+      piecePrice: 3.5,
+      stockQuantity: 290,
+      expiryDate: futureDate(22),
+      image: "https://images.unsplash.com/photo-1579165466741-7f35e4755660?w=600&q=80",
+      description: "Classic sulfonylurea helping stimulate natural insulin release in Type 2 diabetes.",
+      categorySlug: "diabetes-care",
+      sellerId: sellerLazz.id,
+    },
+    {
+      slug: "sitaglip-50mg-tablet",
+      brandName: "Sitaglip",
+      genericName: "Sitagliptin Phosphate",
+      manufacturer: "Square Pharmaceuticals Ltd.",
+      isFeatured: false,
+      strength: "50 mg",
+      dosageForm: DosageForm.TABLET,
+      unit: "tablet",
+      packSize: 10,
+      dosageInfo: "Take 1 tablet once daily with or without food.",
+      price: 170,
+      piecePrice: 17,
+      stockQuantity: 185,
+      expiryDate: futureDate(23),
+      image: "https://images.unsplash.com/photo-1579165466741-7f35e4755660?w=600&q=80",
+      description: "Modern DPP-4 inhibitor supporting smooth blood glucose balance with low hypoglycemia risk.",
+      categorySlug: "diabetes-care",
+      sellerId: sellerTamanna.id,
+    },
+    {
+      slug: "linaglip-5mg-tablet",
+      brandName: "Linaglip",
+      genericName: "Linagliptin",
+      manufacturer: "Incepta Pharmaceuticals Ltd.",
+      isFeatured: false,
+      strength: "5 mg",
+      dosageForm: DosageForm.TABLET,
+      unit: "tablet",
+      packSize: 10,
+      dosageInfo: "1 tablet once daily at any time of day.",
+      price: 200,
+      piecePrice: 20,
+      stockQuantity: 160,
+      expiryDate: futureDate(21),
+      image: "https://images.unsplash.com/photo-1579165466741-7f35e4755660?w=600&q=80",
+      description: "Kidney-friendly once-daily diabetes tablet suitable for long-term glycemic control.",
+      categorySlug: "diabetes-care",
+      sellerId: sellerLazz.id,
+    },
+    {
+      slug: "glimep-2mg-tablet",
+      brandName: "Glimep",
+      genericName: "Glimepiride",
+      manufacturer: "Opsonin Pharma Ltd.",
+      isFeatured: false,
+      strength: "2 mg",
+      dosageForm: DosageForm.TABLET,
+      unit: "tablet",
+      packSize: 10,
+      dosageInfo: "Take once daily immediately before your first main meal.",
+      price: 80,
+      piecePrice: 8,
+      stockQuantity: 240,
+      expiryDate: futureDate(24),
+      image: "https://images.unsplash.com/photo-1579165466741-7f35e4755660?w=600&q=80",
+      description: "Dependable once-daily tablet helping regulate post-meal blood glucose spikes.",
+      categorySlug: "diabetes-care",
+      sellerId: sellerArogga.id,
+    },
+    {
+      slug: "sugarfree-natura-100s",
+      brandName: "Sugarfree Natura",
+      genericName: "Sucralose Sweetener",
+      manufacturer: "Zydus Wellness",
+      isFeatured: false,
+      strength: "100 pellets",
+      dosageForm: DosageForm.TABLET,
+      unit: "tablet",
+      packSize: 100,
+      dosageInfo: "Drop 1 pellet into hot tea, coffee, or desserts as a sugar substitute.",
+      price: 160,
+      piecePrice: 1.6,
+      stockQuantity: 270,
+      expiryDate: futureDate(30),
+      image: "https://images.unsplash.com/photo-1579165466741-7f35e4755660?w=600&q=80",
+      description: "Heat-stable zero-calorie sugar substitute crafted for diabetics and weight watchers.",
+      categorySlug: "diabetes-care",
+      sellerId: sellerTamanna.id,
+    },
+    // =========================================================================
+    // Extra products: 5 categories -> 7 products (+3 each = 15 new)
+    // =========================================================================
+    // --- Heart & Blood Pressure (+3 => 7) ---
+    {
+      slug: "atova-10mg-tablet",
+      brandName: "Atova",
+      genericName: "Atorvastatin Calcium",
+      manufacturer: "Beximco Pharmaceuticals Ltd.",
+      isFeatured: false,
+      strength: "10 mg",
+      dosageForm: DosageForm.TABLET,
+      unit: "tablet",
+      packSize: 10,
+      dosageInfo: "Take 1 tablet daily, preferably in the evening.",
+      price: 100,
+      piecePrice: 10,
+      stockQuantity: 290,
+      expiryDate: futureDate(24),
+      image: "https://images.unsplash.com/photo-1559757175-5700dde675bc?w=600&q=80",
+      description: "Trusted lipid-lowering statin supporting healthy LDL cholesterol and heart wellness.",
+      categorySlug: "heart-blood-pressure",
+      sellerId: sellerLazz.id,
+    },
+    {
+      slug: "rosuva-10mg-tablet",
+      brandName: "Rosuva",
+      genericName: "Rosuvastatin Calcium",
+      manufacturer: "Square Pharmaceuticals Ltd.",
+      isFeatured: false,
+      strength: "10 mg",
+      dosageForm: DosageForm.TABLET,
+      unit: "tablet",
+      packSize: 10,
+      dosageInfo: "Take 1 tablet once daily with or without food.",
+      price: 150,
+      piecePrice: 15,
+      stockQuantity: 240,
+      expiryDate: futureDate(23),
+      image: "https://images.unsplash.com/photo-1559757175-5700dde675bc?w=600&q=80",
+      description: "High-efficacy statin helping control cholesterol and reduce cardiovascular risk.",
+      categorySlug: "heart-blood-pressure",
+      sellerId: sellerArogga.id,
+    },
+    {
+      slug: "bisoprol-2-5mg-tablet",
+      brandName: "Bisocor",
+      genericName: "Bisoprolol Fumarate",
+      manufacturer: "Square Pharmaceuticals Ltd.",
+      isFeatured: false,
+      strength: "2.5 mg",
+      dosageForm: DosageForm.TABLET,
+      unit: "tablet",
+      packSize: 10,
+      dosageInfo: "Take 1 tablet in the morning with water as prescribed.",
+      price: 60,
+      piecePrice: 6,
+      stockQuantity: 260,
+      expiryDate: futureDate(22),
+      image: "https://images.unsplash.com/photo-1559757175-5700dde675bc?w=600&q=80",
+      description: "Cardioselective beta-blocker supporting steady heart rate and blood pressure control.",
+      categorySlug: "heart-blood-pressure",
+      sellerId: sellerTamanna.id,
+    },
+    // --- Skin Care & Ointments (+3 => 7) ---
+    {
+      slug: "betnovate-cream-15g",
+      brandName: "Betameson",
+      genericName: "Betamethasone Valerate",
+      manufacturer: "Square Pharmaceuticals Ltd.",
+      isFeatured: false,
+      strength: "0.1% (15 g)",
+      dosageForm: DosageForm.CREAM,
+      unit: "tube",
+      packSize: 1,
+      dosageInfo: "Apply a thin film to affected skin once or twice daily as directed.",
+      price: 55,
+      piecePrice: null,
+      stockQuantity: 210,
+      expiryDate: futureDate(22),
+      image: "https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=600&q=80",
+      description: "Soothing anti-inflammatory cream for redness, dermatitis, and stubborn itching.",
+      categorySlug: "skin-care-ointments",
+      sellerId: sellerArogga.id,
+    },
+    {
+      slug: "adapalene-cream-15g",
+      brandName: "Adapco",
+      genericName: "Adapalene",
+      manufacturer: "Incepta Pharmaceuticals Ltd.",
+      isFeatured: false,
+      strength: "0.1% (15 g)",
+      dosageForm: DosageForm.CREAM,
+      unit: "tube",
+      packSize: 1,
+      dosageInfo: "Apply a pea-sized layer to clean, dry acne-prone skin at bedtime.",
+      price: 180,
+      piecePrice: null,
+      stockQuantity: 135,
+      expiryDate: futureDate(20),
+      image: "https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=600&q=80",
+      description: "Dermatologist-favorite topical retinoid helping unclog pores and reduce breakouts.",
+      categorySlug: "skin-care-ointments",
+      sellerId: sellerLazz.id,
+    },
+    {
+      slug: "dermomix-triple-cream-10g",
+      brandName: "Dermomix",
+      genericName: "Betamethasone + Clotrimazole + Gentamicin",
+      manufacturer: "ACME Laboratories Ltd.",
+      isFeatured: false,
+      strength: "10 g",
+      dosageForm: DosageForm.CREAM,
+      unit: "tube",
+      packSize: 1,
+      dosageInfo: "Apply gently to clean affected skin twice daily for short-term use.",
+      price: 75,
+      piecePrice: null,
+      stockQuantity: 190,
+      expiryDate: futureDate(21),
+      image: "https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=600&q=80",
+      description: "Broad-spectrum triple-action cream for mixed fungal and bacterial skin irritation.",
+      categorySlug: "skin-care-ointments",
+      sellerId: sellerTamanna.id,
+    },
+    // --- First Aid & Antiseptics (+3 => 7) ---
+    {
+      slug: "soframycin-skin-cream-20g",
+      brandName: "Soframycin",
+      genericName: "Framycetin Sulfate",
+      manufacturer: "Sanofi Bangladesh Ltd.",
+      isFeatured: false,
+      strength: "1% (20 g)",
+      dosageForm: DosageForm.CREAM,
+      unit: "tube",
+      packSize: 1,
+      dosageInfo: "Apply gently to cleaned minor cuts, burns, or boils 2-3 times daily.",
+      price: 65,
+      piecePrice: null,
+      stockQuantity: 220,
+      expiryDate: futureDate(24),
+      image: "https://images.unsplash.com/photo-1603398938378-e54eab446dde?w=600&q=80",
+      description: "Trusted household antibacterial cream helping protect scrapes and minor burns.",
+      categorySlug: "first-aid-antiseptics",
+      sellerId: sellerLazz.id,
+    },
+    {
+      slug: "surgical-spirit-70-100ml",
+      brandName: "MediSpirit 70%",
+      genericName: "Isopropyl Alcohol",
+      manufacturer: "Square Pharmaceuticals Ltd.",
+      isFeatured: false,
+      strength: "70% (100 ml)",
+      dosageForm: DosageForm.SUSPENSION,
+      unit: "bottle",
+      packSize: 1,
+      dosageInfo: "Apply using sterile cotton to disinfect intact skin or first-aid tools.",
+      price: 45,
+      piecePrice: null,
+      stockQuantity: 300,
+      expiryDate: futureDate(30),
+      image: "https://images.unsplash.com/photo-1603398938378-e54eab446dde?w=600&q=80",
+      description: "Fast-evaporating surgical spirit for quick disinfection and home first-aid kits.",
+      categorySlug: "first-aid-antiseptics",
+      sellerId: sellerArogga.id,
+    },
+    {
+      slug: "normal-saline-nasal-drops-10ml",
+      brandName: "Solo Nasal Drops",
+      genericName: "Sodium Chloride (Isotonic Saline)",
+      manufacturer: "Incepta Pharmaceuticals Ltd.",
+      isFeatured: false,
+      strength: "0.9% (10 ml)",
+      dosageForm: DosageForm.DROPS,
+      unit: "bottle",
+      packSize: 1,
+      dosageInfo: "Instill 1-2 drops into each nostril as needed to clear dryness or congestion.",
+      price: 30,
+      piecePrice: null,
+      stockQuantity: 280,
+      expiryDate: futureDate(24),
+      image: "https://images.unsplash.com/photo-1603398938378-e54eab446dde?w=600&q=80",
+      description: "Gentle non-medicated isotonic saline drops safe for everyday nasal hydration.",
+      categorySlug: "first-aid-antiseptics",
+      sellerId: sellerTamanna.id,
+    },
+    // --- Oral Rehydration & Digestion (+3 => 7) ---
+    {
+      slug: "smc-tasty-saline-pack",
+      brandName: "Tasty Saline",
+      genericName: "Flavored Oral Rehydration Salts",
+      manufacturer: "SMC Enterprise Ltd.",
+      isFeatured: false,
+      strength: "500 ml sachet",
+      dosageForm: DosageForm.TABLET,
+      unit: "sachet",
+      packSize: 10,
+      dosageInfo: "Dissolve 1 sachet in 500 ml clean drinking water and sip chilled.",
+      price: 60,
+      piecePrice: 6,
+      stockQuantity: 500,
+      expiryDate: futureDate(28),
+      image: "https://images.unsplash.com/photo-1585435557343-3b092031a831?w=600&q=80",
+      description: "Refreshing orange-flavored ORS for summer hydration and energy replenishment.",
+      categorySlug: "oral-rehydration-digestion",
+      sellerId: sellerLazz.id,
+    },
+    {
+      slug: "lactulose-syrup-100ml",
+      brandName: "Avolac",
+      genericName: "Lactulose",
+      manufacturer: "Square Pharmaceuticals Ltd.",
+      isFeatured: false,
+      strength: "3.35 g/5 ml (100 ml)",
+      dosageForm: DosageForm.SYRUP,
+      unit: "bottle",
+      packSize: 1,
+      dosageInfo: "Adults: 1-2 tablespoons once daily, preferably at breakfast.",
+      price: 135,
+      piecePrice: null,
+      stockQuantity: 170,
+      expiryDate: futureDate(22),
+      image: "https://images.unsplash.com/photo-1585435557343-3b092031a831?w=600&q=80",
+      description: "Gentle osmotic syrup relieving occasional constipation comfortably and predictably.",
+      categorySlug: "oral-rehydration-digestion",
+      sellerId: sellerArogga.id,
+    },
+    {
+      slug: "drotaverine-40mg-tablet",
+      brandName: "No-Spa",
+      genericName: "Drotaverine Hydrochloride",
+      manufacturer: "Sanofi Bangladesh Ltd.",
+      isFeatured: false,
+      strength: "40 mg",
+      dosageForm: DosageForm.TABLET,
+      unit: "tablet",
+      packSize: 10,
+      dosageInfo: "Adults: 1 tablet 2-3 times daily as needed for abdominal cramps.",
+      price: 35,
+      piecePrice: 3.5,
+      stockQuantity: 295,
+      expiryDate: futureDate(24),
+      image: "https://images.unsplash.com/photo-1585435557343-3b092031a831?w=600&q=80",
+      description: "Smooth-muscle antispasmodic easing stomach cramps and digestive discomfort.",
+      categorySlug: "oral-rehydration-digestion",
+      sellerId: sellerTamanna.id,
+    },
+    // --- Baby & Child Care (+3 => 7) ---
+    {
+      slug: "ace-pediatric-drops-15ml",
+      brandName: "Ace Drops",
+      genericName: "Paracetamol",
+      manufacturer: "Square Pharmaceuticals Ltd.",
+      isFeatured: false,
+      strength: "80 mg/ml (15 ml)",
+      dosageForm: DosageForm.DROPS,
+      unit: "bottle",
+      packSize: 1,
+      dosageInfo: "Give measured dose with dropper by infant age/weight every 4-6 hours.",
+      price: 25,
+      piecePrice: null,
+      stockQuantity: 250,
+      expiryDate: futureDate(22),
+      image: "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=600&q=80",
+      description: "Accurate, gentle paracetamol drops formulated for babies with fever or teething pain.",
+      categorySlug: "baby-child-care",
+      sellerId: sellerArogga.id,
+    },
+    {
+      slug: "napa-one-syrup-60ml",
+      brandName: "Napa One Syrup",
+      genericName: "Paracetamol",
+      manufacturer: "Beximco Pharmaceuticals Ltd.",
+      isFeatured: false,
+      strength: "250 mg/5 ml (60 ml)",
+      dosageForm: DosageForm.SYRUP,
+      unit: "bottle",
+      packSize: 1,
+      dosageInfo: "Older children: Shake well and give measured dose every 4-6 hours.",
+      price: 55,
+      piecePrice: null,
+      stockQuantity: 210,
+      expiryDate: futureDate(20),
+      image: "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=600&q=80",
+      description: "Double-strength pediatric paracetamol syrup requiring smaller volume per dose.",
+      categorySlug: "baby-child-care",
+      sellerId: sellerLazz.id,
+    },
+    {
+      slug: "pediatric-saline-drops-15ml",
+      brandName: "BabySolv Nasal Drops",
+      genericName: "Sodium Chloride 0.9%",
+      manufacturer: "ACME Laboratories Ltd.",
+      isFeatured: false,
+      strength: "0.9% (15 ml)",
+      dosageForm: DosageForm.DROPS,
+      unit: "bottle",
+      packSize: 1,
+      dosageInfo: "Instill 1 gentle drop per nostril before feeding or bedtime.",
+      price: 35,
+      piecePrice: null,
+      stockQuantity: 230,
+      expiryDate: futureDate(24),
+      image: "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=600&q=80",
+      description: "Ultra-gentle sterile saline drops helping clear stuffy baby noses for easier breathing.",
+      categorySlug: "baby-child-care",
+      sellerId: sellerTamanna.id,
+    },
   ];
+
+  const CATEGORY_GALLERY: Record<string, string[]> = {
+    "pain-fever": [
+      "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=800&q=80",
+      "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=800&q=80",
+      "https://images.unsplash.com/photo-1550572017-edd951b55104?w=800&q=80",
+    ],
+    "gastric-acidity": [
+      "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=800&q=80",
+      "https://images.unsplash.com/photo-1585435557343-3b092031a831?w=800&q=80",
+      "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=800&q=80",
+    ],
+    "cold-cough-allergy": [
+      "https://images.unsplash.com/photo-1550572017-edd951b55104?w=800&q=80",
+      "https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?w=800&q=80",
+      "https://images.unsplash.com/photo-1585435557343-3b092031a831?w=800&q=80",
+    ],
+    "vitamins-supplements": [
+      "https://images.unsplash.com/photo-1577401239170-897942555fb3?w=800&q=80",
+      "https://images.unsplash.com/photo-1550572017-edd951b55104?w=800&q=80",
+      "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=800&q=80",
+    ],
+    "first-aid-antiseptics": [
+      "https://images.unsplash.com/photo-1603398938378-e54eab446dde?w=800&q=80",
+      "https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=800&q=80",
+      "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&q=80",
+    ],
+    "skin-care-ointments": [
+      "https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=800&q=80",
+      "https://images.unsplash.com/photo-1603398938378-e54eab446dde?w=800&q=80",
+      "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&q=80",
+    ],
+    "eye-ear-care": [
+      "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=800&q=80",
+      "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&q=80",
+      "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=800&q=80",
+    ],
+    "oral-rehydration-digestion": [
+      "https://images.unsplash.com/photo-1585435557343-3b092031a831?w=800&q=80",
+      "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=800&q=80",
+      "https://images.unsplash.com/photo-1577401239170-897942555fb3?w=800&q=80",
+    ],
+    "diabetes-care": [
+      "https://images.unsplash.com/photo-1579165466741-7f35e4755660?w=800&q=80",
+      "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=800&q=80",
+      "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&q=80",
+    ],
+    "heart-blood-pressure": [
+      "https://images.unsplash.com/photo-1559757175-5700dde675bc?w=800&q=80",
+      "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&q=80",
+      "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=800&q=80",
+    ],
+    "baby-child-care": [
+      "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=800&q=80",
+      "https://images.unsplash.com/photo-1585435557343-3b092031a831?w=800&q=80",
+      "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=800&q=80",
+    ],
+    "womens-health": [
+      "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=800&q=80",
+      "https://images.unsplash.com/photo-1577401239170-897942555fb3?w=800&q=80",
+      "https://images.unsplash.com/photo-1512069772995-ec65ed45afd6?w=800&q=80",
+    ],
+    "mens-wellness": [
+      "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80",
+      "https://images.unsplash.com/photo-1577401239170-897942555fb3?w=800&q=80",
+      "https://images.unsplash.com/photo-1550572017-edd951b55104?w=800&q=80",
+    ],
+    "bone-joint-muscle": [
+      "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&q=80",
+      "https://images.unsplash.com/photo-1577401239170-897942555fb3?w=800&q=80",
+      "https://images.unsplash.com/photo-1603398938378-e54eab446dde?w=800&q=80",
+    ],
+    "respiratory-asthma": [
+      "https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?w=800&q=80",
+      "https://images.unsplash.com/photo-1585435557343-3b092031a831?w=800&q=80",
+      "https://images.unsplash.com/photo-1550572017-edd951b55104?w=800&q=80",
+    ],
+    "oral-dental-care": [
+      "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=800&q=80",
+      "https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=800&q=80",
+      "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=800&q=80",
+    ],
+    "hair-scalp-care": [
+      "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&q=80",
+      "https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=800&q=80",
+      "https://images.unsplash.com/photo-1577401239170-897942555fb3?w=800&q=80",
+    ],
+    "immunity-herbal": [
+      "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=800&q=80",
+      "https://images.unsplash.com/photo-1577401239170-897942555fb3?w=800&q=80",
+      "https://images.unsplash.com/photo-1512069772995-ec65ed45afd6?w=800&q=80",
+    ],
+    "personal-hygiene": [
+      "https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=800&q=80",
+      "https://images.unsplash.com/photo-1603398938378-e54eab446dde?w=800&q=80",
+      "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=800&q=80",
+    ],
+    "neuro-sleep-wellness": [
+      "https://images.unsplash.com/photo-1512069772995-ec65ed45afd6?w=800&q=80",
+      "https://images.unsplash.com/photo-1577401239170-897942555fb3?w=800&q=80",
+      "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=800&q=80",
+    ],
+  };
+
+  const LONG_DESCRIPTIONS: Record<string, string> = {
+    "napa-500mg-tablet": `Napa 500mg Tablet (Paracetamol) by Beximco Pharmaceuticals Ltd. is Bangladesh's most widely trusted over-the-counter analgesic and antipyretic for everyday fever and pain management.
+
+How It Works:
+Paracetamol acts centrally in the brain to inhibit prostaglandin synthesis, helping lower elevated body temperature and dull pain signals without irritating the stomach lining when taken at recommended doses.
+
+Common Uses:
+- Fever associated with viral flu, seasonal cold, or post-vaccination discomfort
+- Mild to moderate headaches, tension headaches, and toothaches
+- Muscular aches, back pain, menstrual cramps, and mild joint stiffness
+
+Important Safety Guidelines:
+- Do not exceed 8 tablets (4,000 mg) in any 24-hour period for adults.
+- Avoid combining with other medicines containing paracetamol (including many cold and flu remedies) to prevent accidental overdose and liver injury.
+- Consult a physician before use if you have severe liver or kidney disease, or if fever lasts longer than 3 days.
+
+Storage: Keep in a cool, dry place below 25°C, away from direct sunlight and out of reach of children.`,
+    "seclo-20mg-capsule": `Seclo 20mg Capsule (Omeprazole) by Square Pharmaceuticals Ltd. is a leading proton pump inhibitor (PPI) designed to provide dependable, long-lasting control over excess stomach acid.
+
+How It Works:
+Omeprazole selectively blocks the H+/K+ ATPase enzyme system (the "acid pump") inside gastric parietal cells, significantly lowering stomach acid production for up to 24 hours from a single morning dose.
+
+Common Uses:
+- Frequent acidity, sour belching, heartburn, and indigestion
+- Gastroesophageal Reflux Disease (GERD) and acid regurgitation
+- Protection against gastric irritation caused by NSAID painkillers
+- Part of physician-directed therapy for peptic and duodenal ulcers
+
+How to Get Best Results:
+- Swallow the capsule whole with water 30–60 minutes before breakfast. Do not crush or chew the enteric-coated pellets inside.
+- Avoid heavy spicy or oily meals late at night while managing acidity symptoms.
+
+Safety & Storage: Prolonged high-dose use should be supervised by a doctor. Store below 30°C in a dry place protected from moisture.`,
+    "fexo-120mg-tablet": `Fexo 120mg Tablet (Fexofenadine Hydrochloride) by Square Pharmaceuticals Ltd. is a modern, second-generation non-drowsy antihistamine formulated for busy daily routines.
+
+Why Choose Fexo:
+Unlike older allergy tablets that cause heavy sleepiness, fexofenadine does not readily cross the blood-brain barrier, allowing you to stay alert at work, in class, or while driving while keeping allergy symptoms under control for a full 24 hours.
+
+Common Uses:
+- Seasonal allergic rhinitis: sneezing, runny nose, itchy throat, and watery eyes
+- Dust, pollen, and pet-dander allergies
+- Chronic idiopathic urticaria (allergic skin hives and itching)
+
+Administration Tip:
+Take with plain water before a meal. Avoid taking with fruit juices (such as orange, apple, or grapefruit juice), which can reduce absorption of the medicine.
+
+Storage: Keep tightly sealed below 30°C and away from moisture and children.`,
+    "orsaline-n-pack": `Orsaline-N (Oral Rehydration Salts) by SMC Enterprise Ltd. follows the trusted World Health Organization (WHO) reduced-osmolarity formula to safely restore water and vital electrolytes lost during dehydration.
+
+Why Rapid Rehydration Matters:
+Diarrhea, vomiting, excessive sweating in summer heat, or intense physical exertion can quickly deplete sodium, potassium, and body fluids. Plain water alone may not absorb efficiently without the balanced glucose-electrolyte ratio found in ORS.
+
+Preparation Instructions:
+1. Wash hands cleanly with soap and water.
+2. Pour the entire contents of one Orsaline-N sachet into 500 ml (half a liter) of clean, safe drinking water.
+3. Stir until completely dissolved. Never boil the prepared solution.
+4. Sip frequently in small amounts after each loose stool or as needed.
+5. Discard any unused solution after 12 hours and prepare a fresh batch.
+
+Who Can Use It: Safe for adults, children, and elderly family members. Seek urgent medical attention if dehydration signs persist, vomiting prevents fluid intake, or fever is very high.
+
+Storage: Store unopened sachets in a cool, dry place below 30°C.`,
+    "comet-500mg-tablet": `Comet 500mg Tablet (Metformin Hydrochloride) by Square Pharmaceuticals Ltd. is the cornerstone oral therapy for managing blood glucose levels in adults with Type 2 diabetes mellitus.
+
+How It Works:
+Metformin helps lower blood sugar in three complementary ways: it reduces glucose production in the liver, improves insulin sensitivity in muscle cells, and modestly slows carbohydrate absorption in the gut — all without typically causing sudden low blood sugar (hypoglycemia) when used alone.
+
+Lifestyle & Usage Guidance:
+- Always take with or immediately after meals to minimize stomach upset or metallic taste.
+- Pair regularly with a balanced low-glycemic diet, routine walking or exercise, and periodic HbA1c monitoring.
+- Maintain steady hydration and follow your physician's scheduled follow-ups.
+
+Safety Notice: Prescription guidance is strongly recommended for dose adjustments, kidney function checks (eGFR), and before any surgery or contrast-dye imaging. Keep out of reach of children below 30°C.`,
+    "bizoran-5-20mg-tablet": `Bizoran 5/20mg Tablet (Amlodipine + Olmesartan) by Beximco Pharmaceuticals Ltd. combines two clinically proven blood pressure medications in one convenient once-daily tablet.
+
+Dual-Action Cardiovascular Support:
+- Amlodipine (5 mg) relaxes arterial smooth muscle, widening blood vessels so the heart can pump blood more easily.
+- Olmesartan (20 mg) blocks angiotensin II receptors, reducing vessel tightening and fluid strain on the cardiovascular system.
+
+Benefits of Once-Daily Combination Therapy:
+- Provides smooth 24-hour blood pressure stability with fewer pills to remember.
+- Helps reduce long-term risks associated with uncontrolled hypertension, including stroke and heart strain.
+
+Usage & Monitoring:
+Take at roughly the same time every day, with or without food. Do not stop abruptly without consulting your cardiologist, even if readings appear normal. Check blood pressure regularly and limit excessive dietary sodium.
+
+Storage: Store in the original blister pack below 30°C away from heat and humidity.`,
+    "bextram-gold-multivitamin": `Bextram Gold (A–Z Multivitamin & Multimineral) by Beximco Pharmaceuticals Ltd. is a comprehensive daily nutritional formula engineered to bridge dietary gaps and support year-round energy.
+
+Key Nutritional Highlights:
+- Energy & Metabolism: Full spectrum of B-complex vitamins (B1, B2, B6, B12, Niacin, Folic Acid) helps convert food into sustained cellular energy.
+- Immunity & Antioxidant Defense: Vitamins A, C, E, Zinc, and Selenium support immune resilience and protect cells from everyday oxidative stress.
+- Bone & Muscle Maintenance: Vitamin D3, Calcium, and Magnesium work together to keep bones dense and muscles functioning smoothly.
+
+Best For:
+Busy professionals, students during exams, older adults, and anyone recovering from seasonal illness or feeling persistent everyday fatigue.
+
+Usage Tip: Take 1 tablet daily with your largest meal for optimal absorption of fat-soluble vitamins (A, D, E, K). Store below 30°C tightly capped.`,
+  };
+
+  const CATEGORY_CONTEXT: Record<string, string> = {
+    "pain-fever":
+      "Designed for reliable relief from fever, headache, body aches, and everyday discomfort.",
+    "gastric-acidity":
+      "Formulated to soothe excess stomach acid, heartburn, reflux, and digestive irritation.",
+    "cold-cough-allergy":
+      "Targeted relief for sneezing, runny nose, itchy eyes, nasal congestion, and seasonal cough.",
+    "vitamins-supplements":
+      "Balanced daily nutrition to fill dietary gaps and support energy, immunity, and wellness.",
+    "first-aid-antiseptics":
+      "Essential home first-aid protection to cleanse minor wounds, burns, and prevent infection.",
+    "skin-care-ointments":
+      "Dermatologically focused topical care to calm irritation and support healthy skin recovery.",
+    "eye-ear-care":
+      "Gentle sterile care tailored for delicate eye hydration, redness, and everyday ear hygiene.",
+    "oral-rehydration-digestion":
+      "Restores electrolyte balance, eases bloating, and supports smooth digestive comfort.",
+    "diabetes-care":
+      "Supports consistent blood glucose management alongside balanced diet and routine monitoring.",
+    "heart-blood-pressure":
+      "Formulated for cardiovascular stability, healthy circulation, and blood pressure control.",
+    "baby-child-care":
+      "Carefully dosed, gentle formulations tailored for infants, toddlers, and growing children.",
+    "womens-health":
+      "Thoughtfully balanced nutrients supporting bone strength, vitality, and women's daily health.",
+    "mens-wellness":
+      "Targeted nutritional support for stamina, energy metabolism, and overall men's wellness.",
+    "bone-joint-muscle":
+      "Promotes joint flexibility, cartilage support, and fast comfort for sore muscles.",
+    "respiratory-asthma":
+      "Helps ease airway tightness, phlegm, and seasonal breathing discomfort.",
+    "oral-dental-care":
+      "Supports fresh breath, healthy gums, and soothing care for minor tooth or mouth irritation.",
+    "hair-scalp-care":
+      "Nourishes follicles, balances scalp health, and helps manage dandruff and hair fall.",
+    "immunity-herbal":
+      "Combines traditional herbal wisdom with modern quality standards for natural resilience.",
+    "personal-hygiene":
+      "Trusted everyday cleansing and antiseptic protection for the whole family.",
+    "neuro-sleep-wellness":
+      "Supports nerve function, calm recovery, mental clarity, and restful nightly sleep.",
+  };
+
+  const buildDetailedDescription = (
+    med: (typeof medicineData)[number],
+  ): string => {
+    if (LONG_DESCRIPTIONS[med.slug]) {
+      return LONG_DESCRIPTIONS[med.slug];
+    }
+
+    const categoryNote =
+      CATEGORY_CONTEXT[med.categorySlug] ??
+      "Quality-assured pharmacy essential sourced from a verified manufacturer.";
+
+    return `${med.brandName} (${med.genericName}) — ${med.strength}
+
+Overview:
+${med.description} ${categoryNote}
+
+Product Specifications:
+- Brand Name: ${med.brandName}
+- Generic Name: ${med.genericName}
+- Strength: ${med.strength}
+- Dosage Form: ${med.dosageForm.charAt(0) + med.dosageForm.slice(1).toLowerCase()}
+- Pack Size: ${med.packSize} ${med.unit}${med.packSize > 1 ? "s" : ""} per pack
+- Manufacturer: ${med.manufacturer}
+
+How to Use:
+${med.dosageInfo ?? "Use strictly as directed on the label or by a qualified pharmacist/physician."}
+
+Precautions & Storage:
+- Keep out of reach of children and pets.
+- Check the expiry date on the pack before use.
+- Consult a doctor or pharmacist if symptoms persist, worsen, or if you are pregnant, breastfeeding, or taking other medications.
+- Store in a cool, dry place below 30°C away from direct sunlight and moisture.`;
+  };
+
+  const buildGalleryImages = (
+    med: (typeof medicineData)[number],
+  ): string[] => {
+    const gallery = CATEGORY_GALLERY[med.categorySlug] ?? [med.image];
+    const unique = new Set<string>([med.image, ...gallery]);
+    return Array.from(unique).slice(0, 3);
+  };
 
   const medicines: Record<
     string,
@@ -1896,6 +3108,8 @@ async function seedDemoData() {
 
   for (const med of medicineData) {
     const { categorySlug, ...rest } = med;
+    const enrichedDescription = buildDetailedDescription(med);
+    const galleryImages = buildGalleryImages(med);
     const record = await prisma.medicine.upsert({
       where: {
         sellerId_slug: {
@@ -1903,9 +3117,14 @@ async function seedDemoData() {
           slug: med.slug,
         },
       },
-      update: {},
+      update: {
+        description: enrichedDescription,
+        images: galleryImages,
+      },
       create: {
         ...rest,
+        description: enrichedDescription,
+        images: galleryImages,
         categoryId: categories[categorySlug],
       },
     });
@@ -1916,7 +3135,7 @@ async function seedDemoData() {
     };
   }
 
-  console.log(`Medicines ready: ${medicineData.length}`);
+  console.log(`Medicines ready: ${medicineData.length} (with rich descriptions & 2-3 images each)`);
 
   // 4. Orders & OrderItems (fixed orderNumber for idempotency)
   const orderConfigs = [

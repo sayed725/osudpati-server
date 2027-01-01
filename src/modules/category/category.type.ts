@@ -6,5 +6,7 @@ export interface IGetCategoriesQueries {
   orderBy: { [key: string]: "asc" | "desc" } | undefined;
   // filters
   search: string | undefined;
-  isFeatured?: boolean;
+  isFeatured?: boolean | undefined;
+  isActive?: boolean | undefined;
+  includeInactive?: boolean | undefined;
 }

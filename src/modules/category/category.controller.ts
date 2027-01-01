@@ -5,19 +5,23 @@ import { buildPaginationAndSort } from "../../utils/pagination-sort";
 import { revalidateClient } from "../../utils/revalidate-client";
 
 const getCategories = asyncHandler(async (req: Request, res: Response) => {
-  const { search, isFeatured } = req.query;
+  const { search, isFeatured, isActive, includeInactive } = req.query;
 
   const { skip, take, orderBy } = buildPaginationAndSort(req.query);
 
   const booleanIsFeatured =
     isFeatured === "true" ? true : isFeatured === "false" ? false : undefined;
+  const booleanIsActive =
+    isActive === "true" ? true : isActive === "false" ? false : undefined;
 
   const result = await categoryServices.getCategories({
     skip,
     take,
     orderBy,
     search: search as string | undefined,
-    isFeatured: booleanIsFeatured as boolean,
+    isFeatured: booleanIsFeatured,
+    isActive: booleanIsActive,
+    includeInactive: includeInactive === "true",
   });
 
   res.status(200).json({

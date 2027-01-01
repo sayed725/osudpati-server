@@ -30,6 +30,7 @@ export interface IMedicinePayload {
 
   // display
   image: string;
+  images?: string[];
   description: string;
 
   // relations
